@@ -157,7 +157,6 @@
   width: 44px;
   height: 10px;
   background: var(--sky);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
 
 .ins-lead {
@@ -263,7 +262,6 @@
   color: var(--midnight);
   border: 2px solid var(--midnight);
   cursor: pointer;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
   transition: background 0.2s, color 0.2s;
 }
 

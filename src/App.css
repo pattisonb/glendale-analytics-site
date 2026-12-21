@@ -43,8 +43,6 @@
   border: 2px solid transparent;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
-  /* angled chevron-cut corner */
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
 }
 
 .btn:hover {
@@ -172,7 +170,6 @@
 }
 
 .hero-home {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%);
   padding-bottom: 40px;
 }
 
@@ -236,7 +233,6 @@
 /* Page hero ----------------------------------------------------------------- */
 
 .hero-page {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
 }
 
 .hero-page-inner {
@@ -384,7 +380,6 @@
   width: 44px;
   height: 10px;
   background: var(--sky);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
 
 .pa-featured {
@@ -433,7 +428,6 @@
 
 .data-section {
   background: var(--navy);
-  clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
   color: var(--pale);
   padding-top: 120px;
 }
