@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { ESTIMATOR_LIVE } from '../config';
 import logo from '../assets/logo.svg';
 import wordmark from '../assets/wordmark-white.svg';
 
 const LINKS = [
   { route: 'home', href: '#/', label: 'Home' },
   { route: 'practice', href: '#/practice', label: 'Practice Areas' },
+  { route: 'estimator', href: '#/estimator', label: 'Exposure Estimator' },
+  { route: 'insights', href: '#/insights', label: 'PAGA Insights' },
   { route: 'about', href: '#/about', label: 'About Us' },
   { route: 'contact', href: '#/contact', label: 'Contact' },
 ];
@@ -28,7 +31,7 @@ function Nav({ route }) {
           <span /><span /><span />
         </button>
         <nav className={`nav-links ${open ? 'is-open' : ''}`}>
-          {LINKS.map((l) => (
+          {LINKS.filter((l) => l.route !== 'estimator' || ESTIMATOR_LIVE).map((l) => (
             <a
               key={l.route}
               href={l.href}
