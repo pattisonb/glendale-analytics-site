@@ -317,45 +317,6 @@
   padding-top: 8px;
 }
 
-/* Stats — midnight strip ----------------------------------------------------- */
-
-.stats {
-  background: var(--navy);
-  clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
-  margin-top: -24px;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  padding-top: 64px;
-  padding-bottom: 44px;
-}
-
-.stat {
-  padding: 0 28px;
-  border-left: 1px solid rgba(151, 188, 215, 0.3);
-}
-
-.stat:first-child {
-  border-left: none;
-  padding-left: 0;
-}
-
-.stat-value {
-  font-family: var(--font-head);
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--white);
-}
-
-.stat-label {
-  font-size: 14px;
-  color: var(--smokey);
-  margin-top: 6px;
-}
-
 /* Results band --------------------------------------------------------------- */
 
 .results-grid {

@@ -27,7 +27,7 @@ const DATA_ITEMS = [
   'Excel / CSV exports and irregular spreadsheet data',
   'Payroll registers from ADP, Paychex, Paycom, and similar systems',
   'Timekeeping exports (Kronos/UKG, TSheets, POS systems)',
-  'PDF pay stubs and timesheets — 1,800+ files consolidated in a single matter',
+  'PDF pay stubs and timesheets, including scanned documents',
   'HR rosters, schedules, and personnel data',
 ];
 

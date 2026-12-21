@@ -20,13 +20,13 @@ export const SOURCES = [
   },
   {
     id: 'zaller-2025',
-    label: 'Zaller Law Group: 2025 PAGA notice count (10,098)',
+    label: 'California Employment Law Report: 2025 PAGA notice count (10,098)',
     url: 'https://www.californiaemploymentlawreport.com/tags/lwda-paga-notices/',
   },
   {
     id: 'procopio-baker-welsh',
     label:
-      'Procopio, reporting the Baker & Welsh study commissioned by CABIA (an employer-side advocacy group): average settlements and per-employee payments, pre-reform cases',
+      'Procopio, reporting a 2021 study by the California Business and Industrial Alliance (CABIA): average settlements and per-employee payments, pre-reform cases',
     url: 'https://www.procopio.com/resource/paga-reform-deal',
   },
   {
@@ -66,7 +66,7 @@ export const HEADLINE_FIGURES = [
   {
     value: '$1.12M',
     label:
-      'Average court-resolved PAGA settlement, from a study by Baker & Welsh commissioned by CABIA, an employer-side advocacy group, covering pre-reform cases',
+      'Average court-resolved PAGA settlement, from a 2021 study by the California Business and Industrial Alliance (CABIA), covering pre-reform cases',
     sources: ['procopio-baker-welsh'],
   },
   {
@@ -105,7 +105,7 @@ export const FILINGS = [
     count: 9981,
     display: 'about 10,000',
     period: 'reform',
-    note: 'Highest published count. Two counts are published: about 9,981 (Duane Morris) and 10,098 (Zaller Law Group)',
+    note: 'Highest published count. Two counts are published: about 9,981 (Duane Morris) and 10,098 (California Employment Law Report)',
   },
 ];
 
@@ -113,7 +113,7 @@ export const FILINGS = [
 // the whole series comes from one source.
 export const FILINGS_2025_COUNTS = [
   { value: 'about 9,981', source: 'duane-morris-2024-2025', by: 'Duane Morris' },
-  { value: '10,098', source: 'zaller-2025', by: 'Zaller Law Group' },
+  { value: '10,098', source: 'zaller-2025', by: 'California Employment Law Report' },
 ];
 
 export const FILINGS_SOURCES = ['duane-morris-2006-2023', 'duane-morris-2024-2025', 'zaller-2025'];
@@ -136,11 +136,6 @@ export const MILESTONES = [
     key: true,
     title: 'Iskanian v. CLS Transportation',
     body: 'The California Supreme Court holds that waivers of representative PAGA claims are unenforceable. PAGA claims remain available where class claims have been waived.',
-  },
-  {
-    date: '2016',
-    title: 'Online filing and LWDA oversight',
-    body: 'Budget legislation moves notices online and adds administrative procedures for the agency.',
   },
   {
     date: '2018',
@@ -167,8 +162,8 @@ export const MILESTONES = [
   },
   {
     date: 'Nov 2026',
-    title: 'First PAGA regulations; Leeper argued',
-    body: 'The LWDA adopts regulations on notices, filers and settlements (pending approval). The Supreme Court hears whether "headless" PAGA-only suits can avoid arbitration; a ruling is expected in early 2027.',
+    title: 'First PAGA regulations proposed; Leeper argued',
+    body: 'The LWDA\'s proposed regulations cover notices, filers and settlements, with comments due December 30, 2026. The Supreme Court heard whether "headless" PAGA-only suits can avoid arbitration; a ruling is expected in early 2027.',
   },
 ];
 
@@ -176,7 +171,7 @@ export const MILESTONES = [
    always be shown with the attribution below, next to the numbers. */
 export const SETTLEMENT_STUDY = {
   attribution:
-    'From a study by Baker & Welsh commissioned by CABIA, an employer-side advocacy group, covering pre-reform cases.',
+    'From a 2021 study by the California Business and Industrial Alliance (CABIA), covering pre-reform cases.',
   sources: ['procopio-baker-welsh'],
   rows: [
     { label: 'Court cases', averageSettlement: '$1,118,777', averagePerEmployee: '$1,264' },
@@ -193,39 +188,18 @@ export const SETTLEMENT_CARDS = [
   },
   {
     value: '~$31M',
-    title: 'Collected by the state, 2004–2013',
+    title: 'Collected by the state, 2004–2014',
     body: "Penalties paid to the LWDA in PAGA's first decade, averaging about $17,000 per case.",
     sources: ['cela-voice'],
-  },
-  {
-    value: '526 days',
-    title: 'Average time to resolve',
-    body: 'From notice to resolution, per a Jackson Lewis review of filed notices.',
-    sources: ['jackson-lewis'],
   },
 ];
 
 // What the 2024 reform changed.
 export const REFORM_CHANGES = [
   {
-    title: 'Penalty caps for compliant employers',
-    body: '15% of penalties if reasonable steps were taken before the notice, 30% if taken after it.',
-  },
-  {
-    title: 'Pay-period counting',
-    body: 'Lower penalties for weekly pay periods and for wage-statement violations that only follow from another violation.',
-  },
-  {
-    title: 'Standing',
-    body: 'The employee must have personally suffered each violation alleged, within the PAGA period.',
-  },
-  {
-    title: 'Cure',
-    body: 'Employers with fewer than 100 employees can propose a cure; any employer can cure some wage-statement errors.',
-  },
-  {
     title: 'Split',
     body: 'Aggrieved employees now keep 35% of penalties, up from 25%; the LWDA keeps 65%.',
+    sources: ['polsinelli'],
   },
 ];
 

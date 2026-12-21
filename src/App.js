@@ -3,7 +3,6 @@ import './App.css';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Services from './components/Services';
-import Stats from './components/Stats';
 import Engagements from './components/Engagements';
 import PracticeAreas from './components/PracticeAreas';
 import About from './components/About';
@@ -119,7 +118,6 @@ function App() {
         <>
           <Hero variant="home" />
           <Services />
-          <Stats />
           <HomeTools />
           <Engagements />
         </>

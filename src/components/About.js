@@ -29,8 +29,8 @@ function About() {
               responsive throughout each engagement.
             </p>
             <p>
-              Our leadership brings 30+ years of business and financial
-              expertise to every engagement, with extensive experience
+              Our leadership brings business and financial expertise to every
+              engagement, with extensive experience
               analyzing large, irregular payroll and timekeeping datasets to
               quantify damages, evaluate exposure, and prepare detailed,
               defensible reports used in mediations, settlements, and court
