@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ESTIMATOR_LIVE } from '../config';
 import logo from '../assets/logo.svg';
 import wordmark from '../assets/wordmark-white.svg';
 
@@ -30,7 +31,7 @@ function Nav({ route }) {
           <span /><span /><span />
         </button>
         <nav className={`nav-links ${open ? 'is-open' : ''}`}>
-          {LINKS.map((l) => (
+          {LINKS.filter((l) => l.route !== 'estimator' || ESTIMATOR_LIVE).map((l) => (
             <a
               key={l.route}
               href={l.href}

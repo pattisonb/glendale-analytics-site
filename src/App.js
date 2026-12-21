@@ -14,6 +14,7 @@ import Estimator from './components/Estimator';
 import InsightsNews from './components/InsightsNews';
 import InsightsHistory from './components/InsightsHistory';
 import HomeTools from './components/HomeTools';
+import { ESTIMATOR_LIVE } from './config';
 import InsightsTabs from './components/InsightsTabs';
 
 /* Tiny hash router — no dependencies.
@@ -36,8 +37,11 @@ function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // The estimator is off the public site until approval is built.
+  const shownRoute = route === 'estimator' && !ESTIMATOR_LIVE ? 'home' : route;
+
   let page;
-  switch (route) {
+  switch (shownRoute) {
     case 'practice':
       page = (
         <>
@@ -51,7 +55,7 @@ function App() {
       );
       break;
     case 'estimator':
-      page = (
+      page = ESTIMATOR_LIVE ? (
         <>
           <Hero
             variant="page"
@@ -62,7 +66,7 @@ function App() {
             <Estimator />
           </AccessGate>
         </>
-      );
+      ) : null;
       break;
     case 'insights':
       page = (
@@ -124,7 +128,7 @@ function App() {
 
   return (
     <div className="App">
-      <Nav route={route.split('/')[0]} />
+      <Nav route={shownRoute.split('/')[0]} />
       <main>{page}</main>
       <Footer />
     </div>

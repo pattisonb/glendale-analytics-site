@@ -1,5 +1,6 @@
 import logo from '../assets/logo.svg';
 import wordmark from '../assets/wordmark-white.svg';
+import { ESTIMATOR_LIVE } from '../config';
 
 function Footer() {
   return (
@@ -28,7 +29,7 @@ function Footer() {
           <h4>Navigate</h4>
           <a href="#/">Home</a>
           <a href="#/practice">Practice Areas</a>
-          <a href="#/estimator">Exposure Estimator</a>
+          {ESTIMATOR_LIVE && <a href="#/estimator">Exposure Estimator</a>}
           <a href="#/insights">PAGA News</a>
           <a href="#/insights/history">PAGA History</a>
           <a href="#/about">About Us</a>

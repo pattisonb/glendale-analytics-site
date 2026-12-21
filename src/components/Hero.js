@@ -1,4 +1,5 @@
 import logo from '../assets/logo.svg';
+import { ESTIMATOR_LIVE } from '../config';
 
 function Hero({ variant = 'home', title, subtitle }) {
   if (variant === 'page') {
@@ -32,7 +33,11 @@ function Hero({ variant = 'home', title, subtitle }) {
           </p>
           <div className="hero-actions">
             <a href="#/contact" className="btn btn-primary">Contact Us</a>
-            <a href="#/estimator" className="btn btn-outline">Estimate Exposure</a>
+            {ESTIMATOR_LIVE ? (
+              <a href="#/estimator" className="btn btn-outline">Estimate Exposure</a>
+            ) : (
+              <a href="#/practice" className="btn btn-outline">Practice Areas</a>
+            )}
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">

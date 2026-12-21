@@ -1,8 +1,10 @@
 import InsightsNews from './InsightsNews';
+import { ESTIMATOR_LIVE } from '../config';
 
 function HomeTools() {
   return (
     <>
+      {ESTIMATOR_LIVE && (
       <section className="section tools">
         <div className="container tools-grid">
           <div>
@@ -24,6 +26,7 @@ function HomeTools() {
           </ul>
         </div>
       </section>
+      )}
       <InsightsNews limit={3} />
       <div className="container home-news-more">
         <a href="#/insights" className="btn btn-outline-dark">See All Insights</a>
