@@ -68,10 +68,24 @@ Squarespace site keeps serving until DNS flips, so there's no downtime window.
 - Future edits: change the code, `git push` — the workflow rebuilds and
   deploys automatically in ~2 minutes.
 
-## Contact form note
+## Forms (contact and estimator access)
 
-The contact form currently opens the visitor's email client pre-filled
-(mailto) — that works on static hosting with zero setup, but is clunky for
-some visitors. For true in-page submissions, create a free form at
-formspree.io and point the form at it (a small change in
-`src/components/Contact.js` — happy to make it when you have the form ID).
+Both forms are delivered by Formspree. Until a form ID is set they fall back
+to opening the visitor's email client pre-filled (mailto).
+
+To switch on in-page delivery: create a free form at formspree.io that emails
+contact@glendaleanalytics.com, then paste its ID into `FORMSPREE_ID` in
+`src/lib/forms.js` and push.
+
+The estimator's access form is a sign-up gate, not a lock: after the form is
+sent the estimator opens in that browser, and all calculation happens in the
+browser.
+
+## Updating the news
+
+By hand: edit `src/data/news.js` (instructions are at the top of the file),
+update `NEWS_UPDATED`, and push.
+
+Weekly sweep: a scheduled Claude run follows `docs/news-sweep.md` and opens a
+pull request titled "News sweep YYYY-MM-DD". Read it on GitHub, check the
+"Check" result is green, and merge it to publish. Close it to discard.

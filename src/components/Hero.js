@@ -32,7 +32,7 @@ function Hero({ variant = 'home', title, subtitle }) {
           </p>
           <div className="hero-actions">
             <a href="#/contact" className="btn btn-primary">Contact Us</a>
-            <a href="#/practice" className="btn btn-outline">Practice Areas</a>
+            <a href="#/estimator" className="btn btn-outline">Estimate Exposure</a>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">

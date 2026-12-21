@@ -782,3 +782,209 @@
     display: flex;
   }
 }
+
+/* ==========================================================================
+   Site refresh: estimator gate, insights tabs, home tools
+   ========================================================================== */
+
+/* Nav holds six links: collapse to the menu button earlier */
+@media (max-width: 1080px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 3px solid var(--true-blue);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 28px 28px;
+    gap: 18px;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+}
+
+.nav-links {
+  gap: 26px;
+}
+
+/* Forms: shared additions */
+.contact-form select {
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(2, 38, 64, 0.25);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.contact-form select:focus {
+  outline: none;
+  border-color: var(--true-blue);
+  box-shadow: 0 0 0 3px rgba(33, 93, 141, 0.14);
+}
+
+.contact-form .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.contact-form h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.form-sent {
+  margin: 0;
+  color: #37485a;
+}
+
+.form-error {
+  margin: 0;
+  font-size: 14.5px;
+  color: #9b2c1f;
+}
+
+/* Estimator gate */
+.gate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.gate-list {
+  margin: 22px 0;
+  color: #37485a;
+}
+
+.contact-form label.gate-consent {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #37485a;
+}
+
+.gate-consent input {
+  margin-top: 5px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.gate-unlocked {
+  background: var(--pale-50);
+  border-bottom: 1px solid rgba(2, 38, 64, 0.12);
+  font-size: 15px;
+  color: #37485a;
+}
+
+.gate-unlocked-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.gate-unlocked a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Insights tabs */
+.tabs {
+  border-bottom: 1px solid rgba(2, 38, 64, 0.15);
+  background: var(--white);
+}
+
+.tabs-inner {
+  display: flex;
+  gap: 32px;
+}
+
+.tabs a {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #4a5b6b;
+  padding: 18px 0 14px;
+  border-bottom: 4px solid transparent;
+}
+
+.tabs a:hover {
+  color: var(--midnight);
+}
+
+.tabs a.is-active {
+  color: var(--midnight);
+  border-bottom-color: var(--true-blue);
+}
+
+/* Home: estimator teaser and latest news */
+.tools {
+  background: var(--pale-50);
+  border-top: 3px solid var(--sky);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.tools-kicker {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--true-blue);
+  margin-bottom: 12px;
+}
+
+.tools p {
+  color: #37485a;
+  max-width: 560px;
+}
+
+.tools .btn {
+  margin-top: 8px;
+}
+
+.tools-list {
+  color: #37485a;
+}
+
+.home-news-more {
+  margin-top: -48px;
+  padding-bottom: 72px;
+}
+
+@media (max-width: 900px) {
+  .gate-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

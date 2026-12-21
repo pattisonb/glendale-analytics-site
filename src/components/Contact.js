@@ -1,17 +1,24 @@
 import { useState } from 'react';
-
-const CONTACT_EMAIL = 'contact@glendaleanalytics.com';
+import { sendForm, formsConfigured, mailtoHref, CONTACT_EMAIL } from '../lib/forms';
 
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const submit = (e) => {
+  const subject = () => `Website inquiry from ${form.name}`;
+  const fields = () => ({ Name: form.name, Email: form.email, Message: form.message });
+
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Website inquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name}\n${form.email}`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setStatus('sending');
+    try {
+      const result = await sendForm(subject(), fields());
+      setStatus(result === 'sent' ? 'sent' : 'idle');
+    } catch (err) {
+      setStatus('failed');
+    }
   };
 
   return (
@@ -41,44 +48,64 @@ function Contact() {
             </p>
           </div>
         </div>
-        <form className="contact-form" onSubmit={submit}>
-          <label>
-            Name
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={update}
-              required
-              autoComplete="name"
-            />
-          </label>
-          <label>
-            Email
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={update}
-              required
-              autoComplete="email"
-            />
-          </label>
-          <label>
-            Message
-            <textarea
-              name="message"
-              rows="6"
-              value={form.message}
-              onChange={update}
-              required
-            />
-          </label>
-          <button type="submit" className="btn btn-primary">Send Message</button>
-          <p className="form-note">
-            Submitting opens your email client with the message pre-filled.
-          </p>
-        </form>
+        {status === 'sent' ? (
+          <div className="contact-form" role="status">
+            <h3>Message sent</h3>
+            <p className="form-sent">
+              Thank you, {form.name}. We&apos;ll reply to {form.email}, often the
+              same day.
+            </p>
+          </div>
+        ) : (
+          <form className="contact-form" onSubmit={submit}>
+            <label>
+              Name
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={update}
+                required
+                autoComplete="name"
+              />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={update}
+                required
+                autoComplete="email"
+              />
+            </label>
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows="6"
+                value={form.message}
+                onChange={update}
+                required
+              />
+            </label>
+            <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
+            </button>
+            {status === 'failed' && (
+              <p className="form-error" role="alert">
+                We couldn&apos;t send your message. Please try again, or email{' '}
+                <a href={mailtoHref(subject(), fields())}>{CONTACT_EMAIL}</a>.
+              </p>
+            )}
+            {!formsConfigured() && (
+              <p className="form-note">
+                Submitting opens your email client with the message pre-filled.
+              </p>
+            )}
+          </form>
+        )}
       </div>
     </section>
   );

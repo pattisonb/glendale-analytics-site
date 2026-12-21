@@ -5,5 +5,5 @@ test('renders the hero headline', () => {
   render(<App />);
   expect(
     screen.getByRole('heading', { level: 1 })
-  ).toHaveTextContent(/expert data analysis/i);
+  ).toHaveTextContent(/complex data/i);
 });

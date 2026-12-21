@@ -9,12 +9,19 @@ import PracticeAreas from './components/PracticeAreas';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AccessGate from './components/AccessGate';
+import Estimator from './components/Estimator';
+import InsightsNews from './components/InsightsNews';
+import InsightsHistory from './components/InsightsHistory';
+import HomeTools from './components/HomeTools';
+import InsightsTabs from './components/InsightsTabs';
 
-/* Tiny hash router — no dependencies. Routes: #/ #/practice #/about #/contact */
+/* Tiny hash router — no dependencies.
+   Routes: #/ #/practice #/estimator #/insights #/insights/history #/about #/contact */
 
 function getRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  return hash || 'home';
+  return hash.replace(/\/$/, '') || 'home';
 }
 
 function App() {
@@ -40,6 +47,46 @@ function App() {
             subtitle="Expert analysis across the employment litigation lifecycle"
           />
           <PracticeAreas />
+        </>
+      );
+      break;
+    case 'estimator':
+      page = (
+        <>
+          <Hero
+            variant="page"
+            title="Exposure Estimator"
+            subtitle="Size the case before the data: a free screening estimate for California wage-and-hour and PAGA matters"
+          />
+          <AccessGate>
+            <Estimator />
+          </AccessGate>
+        </>
+      );
+      break;
+    case 'insights':
+      page = (
+        <>
+          <Hero
+            variant="page"
+            title="PAGA Insights"
+            subtitle="The rulings, regulations and rate changes that move exposure numbers in California"
+          />
+          <InsightsTabs active="news" />
+          <InsightsNews />
+        </>
+      );
+      break;
+    case 'insights/history':
+      page = (
+        <>
+          <Hero
+            variant="page"
+            title="PAGA Insights"
+            subtitle="Twenty-two years of PAGA: the filings, the rulings and the reform"
+          />
+          <InsightsTabs active="history" />
+          <InsightsHistory />
         </>
       );
       break;
@@ -69,6 +116,7 @@ function App() {
           <Hero variant="home" />
           <Services />
           <Stats />
+          <HomeTools />
           <Engagements />
         </>
       );
@@ -76,7 +124,7 @@ function App() {
 
   return (
     <div className="App">
-      <Nav route={route} />
+      <Nav route={route.split('/')[0]} />
       <main>{page}</main>
       <Footer />
     </div>

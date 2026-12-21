@@ -5,6 +5,8 @@ import wordmark from '../assets/wordmark-white.svg';
 const LINKS = [
   { route: 'home', href: '#/', label: 'Home' },
   { route: 'practice', href: '#/practice', label: 'Practice Areas' },
+  { route: 'estimator', href: '#/estimator', label: 'Exposure Estimator' },
+  { route: 'insights', href: '#/insights', label: 'PAGA Insights' },
   { route: 'about', href: '#/about', label: 'About Us' },
   { route: 'contact', href: '#/contact', label: 'Contact' },
 ];
