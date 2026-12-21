@@ -20,6 +20,8 @@ jobs:
       - run: npx react-scripts test --watchAll=false
         env:
           CI: true
+          # The estimator's reference numbers were produced in US Eastern time.
+          TZ: America/New_York
       - run: npm run build
         env:
           DISABLE_ESLINT_PLUGIN: true
