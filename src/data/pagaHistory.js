@@ -59,7 +59,7 @@ export const SOURCES = [
 // Figures in the strip at the top of the page.
 export const HEADLINE_FIGURES = [
   {
-    value: '11 → about 10,000',
+    value: '11 to about 10,000',
     label: 'PAGA notices a year, 2006 to 2025',
     sources: ['duane-morris-2006-2023', 'duane-morris-2024-2025', 'zaller-2025'],
   },
@@ -181,7 +181,7 @@ export const SETTLEMENT_STUDY = {
 
 export const SETTLEMENT_CARDS = [
   {
-    value: '$55.9M → $517K',
+    value: '$55.9M to $517K',
     title: 'Statutory maximum vs. award',
     body: 'Taduran v. Glidewell (2026): the court cut a maximum-penalty demand by more than 99%, and the appeal court affirmed. The plaintiff has petitioned for Supreme Court review.',
     sources: ['brgs-taduran'],

@@ -1,61 +1,119 @@
 /* ==========================================================================
-   Glendale Analytics — global styles
-   Brand palette (GlendaleAnalyticsBranding.pdf):
-     Midnight   #022640
-     True Blue  #215D8D
-     Smokey     #73A1C2
-     Sky        #97BCD7
-     Pale Blue  #D5E7F1
-   Brand fonts are Rig Shaded (display) and Greycliff CF — both commercial.
-   Web-safe stand-ins: Poppins (headings) and Source Sans 3 (body).
+   Glendale Analytics: design tokens and base styles.
+   Every other stylesheet uses these values. Change them here, not there.
+   Brand palette: Midnight #022640, True Blue #215D8D, Pale Blue #D5E7F1.
    ========================================================================== */
 
 :root {
+  /* Color: one ground, one ink, one accent */
   --midnight: #022640;
-  --midnight-90: #0a3352;
-  --navy: #0e3f63;
-  --true-blue: #215d8d;
-  --smokey: #73a1c2;
-  --sky: #97bcd7;
-  --pale: #d5e7f1;
-  --pale-50: #eaf3f8;
+  --accent: #215d8d;
+  --accent-dark: #17476e;
   --ink: #1d2b36;
+  --muted: #526270;
+  --line: #d9e2e8;
+  --field: #7d8d99;
+  --tint: #f4f7f9;
+  --pale: #d5e7f1;
   --white: #ffffff;
+  --error: #a3271b;
+
+  /* Spacing: the only steps used for padding, margin and gap */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --section: clamp(64px, 7vw, 112px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --content: 1200px;
+
+  /* Type */
   --font-head: 'Archivo', 'Segoe UI', sans-serif;
   --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --t-display: clamp(34px, 4.2vw, 60px);
+  --t-title: clamp(34px, 4vw, 52px);
+  --t-h2: clamp(26px, 2.6vw, 36px);
+  --t-h3: 20px;
+  --t-lede: 20px;
+  --t-body: 17px;
+  --t-small: 15px;
+
+  --radius: 4px;
 }
 
-* {
+@media (min-width: 1680px) {
+  :root {
+    --content: 1360px;
+    --t-body: 18px;
+    --t-small: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: var(--t-body);
+  line-height: 1.6;
   color: var(--ink);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3 {
   font-family: var(--font-head);
+  font-weight: 600;
   color: var(--midnight);
   line-height: 1.2;
+  letter-spacing: -0.015em;
   margin: 0;
+  text-wrap: balance;
 }
 
-p {
-  margin: 0 0 1em;
-}
+h1 { font-size: var(--t-title); line-height: 1.08; letter-spacing: -0.025em; }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); letter-spacing: -0.005em; }
+
+p { margin: 0 0 var(--s4); }
+p:last-child { margin-bottom: 0; }
+
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+img { max-width: 100%; }
 
 a {
-  color: var(--true-blue);
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--accent-dark); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }

@@ -1,0 +1,36 @@
+/* Quick estimate page. Tokens live in index.css, form styles in App.css. */
+
+.qe {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s8);
+  align-items: start;
+}
+
+.qe .form h2 { font-size: 24px; }
+.qe .form-note { font-weight: 400; }
+.qe-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.qe-result h3 { margin: var(--s7) 0 var(--s3); }
+
+.qe-range {
+  margin: var(--s4) 0 var(--s3);
+  font-family: var(--font-head);
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--midnight);
+}
+
+.qe-range span { white-space: nowrap; }
+
+.qe-table { width: 100%; margin-top: var(--s6); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.qe-table caption { padding-bottom: var(--s2); text-align: left; font-weight: 600; color: var(--midnight); }
+.qe-table th,
+.qe-table td { padding-block: var(--s3); border-top: 1px solid var(--line); }
+.qe-table th { padding-right: var(--s4); font-weight: 400; text-align: left; }
+.qe-table td { font-weight: 600; text-align: right; white-space: nowrap; color: var(--midnight); }
+
+@media (max-width: 900px) {
+  .qe { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+}

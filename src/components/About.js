@@ -1,58 +1,53 @@
+import ContactBand from './ContactBand';
+
 function About() {
   return (
     <>
       <section className="section">
-        <div className="container about-cols">
-          <div className="about-block">
-            <h2>Our firm</h2>
+        <div className="container columns">
+          <div>
+            <h2>Our Firm</h2>
             <p>
-              Glendale Analytics, LLC is a boutique firm of highly skilled,
-              technical analysts providing data analysis and expert support for
-              legal disputes. We specialize in converting, extracting, and
-              consolidating large, irregular datasets so legal teams can make
-              informed decisions.
+              Glendale Analytics, LLC provides data analysis and expert support
+              for legal disputes, with a focus on employment litigation. Most of
+              our work involves payroll and timekeeping records that are too
+              large or too inconsistent to review by hand.
             </p>
             <p>
-              With deep California experience, we support plaintiff, defense,
-              and neutral engagements nationwide. Our reports are clear,
-              neutral in tone, and designed to support productive dispute
-              resolution.
+              We have extensive experience with California wage and hour law, and
+              we accept plaintiff, defense, and neutral engagements nationwide.
             </p>
           </div>
-          <div className="about-block">
-            <h2>Our analysts</h2>
+          <div>
+            <h2>Our Analysts</h2>
             <p>
-              Our team of skilled analysts brings experience in data
-              management, statistical methods, and litigation support —
-              combined with financial and business expertise. This structure
-              lets us handle large, complex datasets efficiently while staying
-              responsive throughout each engagement.
+              Our analysts have backgrounds in data management, statistics,
+              finance, and litigation support. Our leadership has extensive
+              experience using payroll and timekeeping data to quantify damages
+              and evaluate exposure.
             </p>
             <p>
-              Our leadership brings business and financial expertise to every
-              engagement, with extensive experience
-              analyzing large, irregular payroll and timekeeping datasets to
-              quantify damages, evaluate exposure, and prepare detailed,
-              defensible reports used in mediations, settlements, and court
+              Our reports have been used in mediations, settlements, and court
               proceedings.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section mission">
-        <div className="container mission-inner">
-          <h2 className="section-title">Our mission</h2>
-          <p>
-            Timely, high-quality work. Litigation evaluation is
-            resource-intensive, and counsel often reaches the data on the eve
-            of mediation, class certification, or trial — that is where we do
-            our best work: reliable analysis, delivered when it is needed,
-            presented so it supports your strategy.
+      <section className="section section-tint">
+        <div className="container columns">
+          <h2>Working With Us</h2>
+          <p className="lede">
+            Counsel often receives records shortly before mediation, class
+            certification, or trial. We schedule our work around those dates and
+            document how the data was prepared and validated.
           </p>
-          <a href="#/contact" className="btn btn-primary">Contact Us</a>
         </div>
       </section>
+      <ContactBand
+        title="Contact Us About a Matter"
+        text="We respond quickly, often the same day."
+      />
     </>
   );
 }
