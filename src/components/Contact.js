@@ -26,10 +26,11 @@ function Contact() {
     <section className="section">
       <div className="container columns">
         <div>
-          <h2>Tell us about your matter</h2>
+          <h2>Send Us a Message</h2>
           <p>
-            Share the claims at issue, the size of the workforce, and the shape
-            of the data, and we&apos;ll follow up to discuss how we can help.
+            Please include the claims at issue, the approximate number of
+            employees, and the records available. We&apos;ll reply to discuss
+            next steps.
           </p>
           <ul className="contact-links">
             <li>
@@ -50,7 +51,7 @@ function Contact() {
         </div>
         {status === 'sent' ? (
           <div className="form" role="status">
-            <h3><CircleCheck className="icon" aria-hidden="true" /> Message sent</h3>
+            <h3><CircleCheck className="icon" aria-hidden="true" /> Message Sent</h3>
             <p className="form-sent">
               Thank you, {form.name}. We&apos;ll reply to {form.email}, often the
               same day.
@@ -91,7 +92,7 @@ function Contact() {
               />
             </label>
             <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Send message'}
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
               <ArrowRight className="icon" aria-hidden="true" />
             </button>
             {status === 'failed' && (

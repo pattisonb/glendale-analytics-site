@@ -44,8 +44,8 @@ async function readFile(file) {
 }
 
 const SOURCES = [
-  { k: 't', title: '1. Time records', hint: 'one row per shift', choose: 'Choose a time-records file' },
-  { k: 'p', title: '2. Payroll records', hint: 'one row per employee per pay period', choose: 'Choose a payroll file' },
+  { k: 't', title: '1. Time Records', hint: 'one row per shift', choose: 'Choose a time-records file' },
+  { k: 'p', title: '2. Payroll Records', hint: 'one row per employee per pay period', choose: 'Choose a payroll file' },
 ];
 
 const CLASS_ROWS = [
@@ -229,7 +229,7 @@ function Estimator({ onEstimate }) {
       <div className="container">
         {/* Start from data */}
         <div className="est-panel est-data">
-          <h2 className="est-h">Start from data</h2>
+          <h2 className="est-h">Start From Data</h2>
           <p className="est-note">
             Optional. Load time records, payroll records, or both (CSV or Excel). Files are read in this
             browser and never uploaded. Measured values replace the assumed ones, are marked
@@ -308,7 +308,7 @@ function Estimator({ onEstimate }) {
               </div>
               <div className="est-btns">
                 <button type="button" className="btn btn-secondary est-btn" onClick={onMeasure}>Measure</button>
-                <button type="button" className="btn btn-primary est-btn" onClick={onApply} disabled={!data}>Use these values</button>
+                <button type="button" className="btn btn-primary est-btn" onClick={onApply} disabled={!data}>Use These Values</button>
               </div>
               {items.length > 0 && (
                 <div className="est-res">
@@ -330,7 +330,7 @@ function Estimator({ onEstimate }) {
               1× (base) and 1.5× (high).
             </p>
 
-            <h3 className="est-sub">Case dates</h3>
+            <h3 className="est-sub">Case Dates</h3>
             {dateField('filing', 'Complaint filed')}
             {dateField('notice', 'PAGA notice to LWDA')}
             {dateField('end', 'Analysis through')}
@@ -374,7 +374,7 @@ function Estimator({ onEstimate }) {
 
           {/* Results */}
           <div className="est-panel est-results">
-            <h2 className="est-h">Exposure by claim</h2>
+            <h2 className="est-h">Exposure by Claim</h2>
 
             <div className="est-headline" aria-live="polite">
               <div className="est-big">{usd(b.tot)}</div>
@@ -422,8 +422,8 @@ function Estimator({ onEstimate }) {
             </div>
 
             <div className="est-btns">
-              <a className="btn btn-primary est-btn" href="#/contact">Request a full analysis</a>
-              <button type="button" className="btn btn-secondary est-btn" onClick={onCopy}>Copy summary</button>
+              <a className="btn btn-primary est-btn" href="#/contact">Request a Full Analysis</a>
+              <button type="button" className="btn btn-secondary est-btn" onClick={onCopy}>Copy Summary</button>
             </div>
             <p className="form-note est-contact">
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

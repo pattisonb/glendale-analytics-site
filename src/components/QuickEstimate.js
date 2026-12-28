@@ -30,17 +30,17 @@ function QuickEstimate() {
     <section className="section">
       <div className="container qe">
         <form className="form" onSubmit={(e) => e.preventDefault()}>
-          <h2>Your matter</h2>
-          {number('classSize', 'Class size', 'Everyone employed in the period, current and former.', { step: 1 })}
+          <h2>Matter Details</h2>
+          {number('classSize', 'Class Size', 'Everyone employed in the period, current and former.', { step: 1 })}
           <label>
-            Filing date
+            Filing Date
             <input type="date" name="filing" value={form.filing} onChange={update} aria-describedby="qe-filing" />
             <span className="form-note" id="qe-filing">Actual or expected. Sets how far back the claims reach.</span>
           </label>
-          {number('rate', 'Average hourly rate ($)', 'The regular rate of pay across the class.', { step: 0.01 })}
+          {number('rate', 'Average Hourly Rate ($)', 'The regular rate of pay across the class.', { step: 0.01 })}
           <div className="qe-pair">
-            {number('mealPct', 'Meal violations (%)', 'Share of shifts.', { max: 100, step: 1 })}
-            {number('restPct', 'Rest violations (%)', 'Share of shifts.', { max: 100, step: 1 })}
+            {number('mealPct', 'Meal Violations (%)', 'Share of shifts.', { max: 100, step: 1 })}
+            {number('restPct', 'Rest Violations (%)', 'Share of shifts.', { max: 100, step: 1 })}
           </div>
           <label>
             Claims
@@ -51,7 +51,7 @@ function QuickEstimate() {
         </form>
 
         <div className="qe-result">
-          <h2>Rough exposure range</h2>
+          <h2>Estimated Exposure Range</h2>
           <div role="status">
             {ready ? (
               <>
@@ -72,7 +72,7 @@ function QuickEstimate() {
           </div>
           {ready && (
             <table className="qe-table">
-              <caption>What makes up the base case</caption>
+              <caption>Base Case by Claim</caption>
               <tbody>
                 {result.parts.map((p) => (
                   <tr key={p.label}>
@@ -85,11 +85,11 @@ function QuickEstimate() {
           )}
           <div className="actions">
             <a href="#/contact" className="btn btn-primary">
-              Get a full analysis <ArrowRight className="icon" aria-hidden="true" />
+              Request a Full Analysis <ArrowRight className="icon" aria-hidden="true" />
             </a>
           </div>
 
-          <h3>What this assumes</h3>
+          <h3>Assumptions</h3>
           <p>
             About {num(result.headcount)} people employed at a time, from {D.turn}% annual
             turnover. {D.spw} shifts a week of {D.hps} hours, {D.otcMin} unpaid minutes a

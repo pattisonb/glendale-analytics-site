@@ -6,11 +6,11 @@ import wordmark from '../assets/wordmark-dark.svg';
 
 const LINKS = [
   { route: 'home', href: '#/', label: 'Home' },
-  { route: 'practice', href: '#/practice', label: 'Practice areas' },
-  { route: 'quick-estimate', href: '#/quick-estimate', label: 'Quick estimate' },
-  { route: 'estimator', href: '#/estimator', label: 'Exposure estimator' },
+  { route: 'practice', href: '#/practice', label: 'Practice Areas' },
+  { route: 'quick-estimate', href: '#/quick-estimate', label: 'Quick Estimate' },
+  { route: 'estimator', href: '#/estimator', label: 'Exposure Estimator' },
   { route: 'insights', href: '#/insights', label: 'PAGA Insights' },
-  { route: 'about', href: '#/about', label: 'About us' },
+  { route: 'about', href: '#/about', label: 'About Us' },
   { route: 'contact', href: '#/contact', label: 'Contact', button: true },
 ];
 

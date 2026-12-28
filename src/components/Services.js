@@ -3,18 +3,18 @@ import { FileSpreadsheet, Gavel, Handshake } from 'lucide-react';
 const SERVICES = [
   {
     icon: FileSpreadsheet,
-    title: 'Expert data analysis',
-    body: 'We convert, extract, and consolidate large, irregular payroll, HR, and timekeeping datasets, and deliver reliable analysis for complex legal matters.',
+    title: 'Data Analysis',
+    body: 'We extract payroll, HR, and timekeeping data from whatever format it was produced in, combine it into a single dataset, and test it for violations and unpaid wages.',
   },
   {
     icon: Handshake,
-    title: 'Settlement and mediation',
-    body: 'Engaged on the eve of mediation? We move fast. Balanced exposure models, with gross and mitigated scenarios, support productive resolution on your timeline.',
+    title: 'Mediation and Settlement',
+    body: 'We prepare exposure models for mediation, showing both gross and mitigated scenarios, and we can work to short deadlines when a mediation date is close.',
   },
   {
     icon: Gavel,
-    title: 'Class certification, PAGA, and trial',
-    body: 'Defensible expert reports, declarations, and rebuttals, with testimony support designed to withstand scrutiny in deposition or at trial.',
+    title: 'Expert Reports and Testimony',
+    body: 'We prepare expert reports, declarations, and rebuttals for class certification, PAGA, and trial, and we support counsel with testimony at deposition and in court.',
   },
 ];
 
@@ -23,10 +23,10 @@ function Services() {
     <section className="section">
       <div className="container split">
         <div className="split-head">
-          <h2>What we deliver</h2>
+          <h2>Our Services</h2>
           <p className="lede">
-            From raw records to the witness stand: analytical support at every
-            stage of a dispute.
+            We support counsel from the first production of records through
+            mediation, class certification, and trial.
           </p>
         </div>
         <div className="rows">

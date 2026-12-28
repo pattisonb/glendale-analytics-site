@@ -17,22 +17,22 @@ function Footer() {
           </p>
         </div>
         <div className="footer-col">
-          <h2>Practice areas</h2>
-          <a href="#/practice">Wage and hour</a>
-          <a href="#/practice">PAGA and class actions</a>
-          <a href="#/practice">Labor and employment law</a>
-          <a href="#/practice">Personal injury</a>
-          <a href="#/practice">Custom legal matters</a>
+          <h2>Practice Areas</h2>
+          <a href="#/practice">Wage and Hour</a>
+          <a href="#/practice">PAGA and Class Actions</a>
+          <a href="#/practice">Labor and Employment Law</a>
+          <a href="#/practice">Personal Injury</a>
+          <a href="#/practice">Custom Legal Matters</a>
         </div>
         <div className="footer-col">
           <h2>Site</h2>
           <a href="#/">Home</a>
-          <a href="#/practice">Practice areas</a>
-          <a href="#/quick-estimate">Quick estimate</a>
-          {ESTIMATOR_LIVE && <a href="#/estimator">Exposure estimator</a>}
-          <a href="#/insights">PAGA news</a>
-          <a href="#/insights/history">PAGA history</a>
-          <a href="#/about">About us</a>
+          <a href="#/practice">Practice Areas</a>
+          <a href="#/quick-estimate">Quick Estimate</a>
+          {ESTIMATOR_LIVE && <a href="#/estimator">Exposure Estimator</a>}
+          <a href="#/insights">PAGA News</a>
+          <a href="#/insights/history">PAGA History</a>
+          <a href="#/about">About Us</a>
           <a href="#/contact">Contact</a>
           <a
             href="https://www.linkedin.com/company/glendale-analytics"

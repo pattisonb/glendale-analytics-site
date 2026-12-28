@@ -92,7 +92,7 @@ function AccessGate({ children }) {
     <section className="section">
       <div className="container columns">
         <div>
-          <h2>Request access to the estimator</h2>
+          <h2>Request Access to the Estimator</h2>
           <p>
             Free for attorneys and in-house counsel. Tell us who you are and the
             estimator opens right away.
@@ -146,7 +146,7 @@ function AccessGate({ children }) {
             </span>
           </label>
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Request access'}
+            {status === 'sending' ? 'Sending…' : 'Request Access'}
           </button>
           {status === 'failed' && (
             <p className="form-error" role="alert">

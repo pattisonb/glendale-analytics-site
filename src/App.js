@@ -48,8 +48,8 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Practice areas"
-            subtitle="Expert analysis across the employment litigation lifecycle"
+            title="Practice Areas"
+            subtitle="Data analysis and expert support for employment and related litigation"
           />
           <PracticeAreas />
         </>
@@ -60,8 +60,8 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Quick exposure estimate"
-            subtitle="A rough range for a California wage-and-hour or PAGA matter, from the few facts that move it most"
+            title="Quick Exposure Estimate"
+            subtitle="A rough exposure range for California wage and hour and PAGA matters"
           />
           <QuickEstimate />
         </>
@@ -72,8 +72,8 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Exposure estimator"
-            subtitle="Size the case before the data: a free screening estimate for California wage-and-hour and PAGA matters"
+            title="Exposure Estimator"
+            subtitle="A free screening estimate for California wage and hour and PAGA matters"
           />
           <AccessGate>
             <Estimator />
@@ -87,7 +87,7 @@ function App() {
           <Hero
             variant="page"
             title="PAGA Insights"
-            subtitle="The rulings, regulations and rate changes that move exposure numbers in California"
+            subtitle="California PAGA and wage and hour rulings, regulations, and rate changes"
           />
           <InsightsTabs active="news" />
           <InsightsNews />
@@ -100,7 +100,7 @@ function App() {
           <Hero
             variant="page"
             title="PAGA Insights"
-            subtitle="Twenty-two years of PAGA: the filings, the rulings and the reform"
+            subtitle="PAGA filings, court decisions, and settlement figures since 2004"
           />
           <InsightsTabs active="history" />
           <InsightsHistory />
@@ -112,8 +112,8 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Who we are"
-            subtitle="A boutique firm of technical analysts supporting plaintiff, defense, and neutral engagements"
+            title="About Us"
+            subtitle="Data analysts for plaintiff, defense, and neutral engagements"
           />
           <About />
         </>

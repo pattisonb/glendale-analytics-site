@@ -10,7 +10,7 @@ function HomeTools() {
         <section className="section section-tint">
           <div className="container columns">
             <div>
-              <h2>Size the case before the data</h2>
+              <h2>Exposure Estimator</h2>
               <p>
                 A free screening estimate for California wage-and-hour and PAGA
                 matters. Enter the workforce and the claims, or load time and
@@ -19,7 +19,7 @@ function HomeTools() {
               </p>
               <div className="actions">
                 <a href="#/estimator" className="btn btn-primary">
-                  Start an estimate <ArrowRight className="icon" aria-hidden="true" />
+                  Start an Estimate <ArrowRight className="icon" aria-hidden="true" />
                 </a>
               </div>
             </div>

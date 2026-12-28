@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import ContactBand from './ContactBand';
+import { titleCase } from '../lib/titleCase';
 import {
   SOURCES,
   HEADLINE_FIGURES,
@@ -156,7 +157,7 @@ function InsightsHistory() {
         </dl>
 
         <div className="ins-block">
-          <h2>Notices filed by year</h2>
+          <h2>Notices Filed by Year</h2>
           <p className="ins-lede">
             PAGA notices filed with the LWDA by calendar year. The larger
             year-to-year changes coincide with court rulings on how PAGA claims
@@ -187,7 +188,7 @@ function InsightsHistory() {
             {MILESTONES.map((m) => (
               <li className={`ins-event ${m.key ? 'ins-event-key' : ''}`} key={m.date + m.title}>
                 <div className="ins-event-date">{m.date}</div>
-                <h3 className="ins-event-title">{m.title}</h3>
+                <h3 className="ins-event-title">{titleCase(m.title)}</h3>
                 <p className="ins-event-body">{m.body}</p>
               </li>
             ))}
@@ -195,14 +196,14 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2>Settlement figures</h2>
+          <h2>Settlement Figures</h2>
           <p className="ins-lede">
             Published figures on settlement size, payments to employees, awards
             and time to resolution, each with its source.
           </p>
 
           <div className="ins-panel">
-            <h3 className="ins-panel-title">Average settlement and average paid to each employee</h3>
+            <h3 className="ins-panel-title">Average Settlement and Payment per Employee</h3>
             <p className="ins-attribution">{SETTLEMENT_STUDY.attribution}</p>
             <div className="ins-scroll">
               <table className="ins-table">
@@ -231,7 +232,7 @@ function InsightsHistory() {
             {SETTLEMENT_CARDS.map((c) => (
               <div className="ins-card" key={c.title}>
                 <p className="ins-card-figure">{c.value}</p>
-                <h3 className="ins-card-title">{c.title}</h3>
+                <h3 className="ins-card-title">{titleCase(c.title)}</h3>
                 <p className="ins-card-summary">{c.body}</p>
                 <SourceRefs ids={c.sources} />
               </div>
@@ -240,7 +241,7 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2>After the 2024 reform</h2>
+          <h2>After the 2024 Reform</h2>
           <p className="ins-lede">
             The reform changed how penalties are calculated. Published notice
             counts have not fallen since, and the mix of industries named in
@@ -248,7 +249,7 @@ function InsightsHistory() {
           </p>
           <div className="ins-two">
             <div>
-              <h3 className="ins-sub">What the reform changed</h3>
+              <h3 className="ins-sub">What the Reform Changed</h3>
               <dl className="ins-reform">
                 {REFORM_CHANGES.map((r) => (
                   <div className="ins-reform-item" key={r.title}>
@@ -260,7 +261,7 @@ function InsightsHistory() {
               <SourceRefs ids={['polsinelli']} prefix="Source for the split" />
             </div>
             <div>
-              <h3 className="ins-sub">Notices by industry, since the reform</h3>
+              <h3 className="ins-sub">Notices by Industry Since the Reform</h3>
               <div className="ins-scroll">
                 <table className="ins-table">
                   <caption className="ins-table-caption">
@@ -291,11 +292,11 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2>What this means for exposure</h2>
+          <h2>Effect on Exposure Analysis</h2>
           <div className="ins-takeaway-grid">
             {TAKEAWAYS.map((t) => (
               <div className="ins-takeaway" key={t.title}>
-                <h3 className="ins-sub">{t.title}</h3>
+                <h3 className="ins-sub">{titleCase(t.title)}</h3>
                 <p>{t.body}</p>
               </div>
             ))}
@@ -323,8 +324,8 @@ function InsightsHistory() {
       </div>
     </section>
     <ContactBand
-      title="Need the exposure in your matter measured?"
-      text="Send us the records and we’ll tell you what they support."
+      title="Contact Us About a Matter"
+      text="Send us a short description of the claims and the records available."
     />
     </>
   );

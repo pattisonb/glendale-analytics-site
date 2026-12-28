@@ -10,7 +10,7 @@ function ContactBand({ title, text }) {
           <p>{text}</p>
         </div>
         <a href="#/contact" className="btn btn-light">
-          Contact us <ArrowRight className="icon" aria-hidden="true" />
+          Contact Us <ArrowRight className="icon" aria-hidden="true" />
         </a>
       </div>
     </section>

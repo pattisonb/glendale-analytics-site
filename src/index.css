@@ -34,7 +34,7 @@
   /* Type */
   --font-head: 'Archivo', 'Segoe UI', sans-serif;
   --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
-  --t-display: clamp(40px, 5.4vw, 76px);
+  --t-display: clamp(34px, 4.2vw, 60px);
   --t-title: clamp(34px, 4vw, 52px);
   --t-h2: clamp(26px, 2.6vw, 36px);
   --t-h3: 20px;

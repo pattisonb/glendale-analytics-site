@@ -187,7 +187,7 @@ main { flex: 1; }
   align-items: center;
 }
 
-.hero-split h1 { font-size: var(--t-display); line-height: 1.02; }
+.hero-split h1 { font-size: var(--t-display); line-height: 1.08; }
 
 .hero-sub {
   max-width: 36em;

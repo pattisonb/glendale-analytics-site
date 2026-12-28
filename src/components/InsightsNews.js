@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import ContactBand from './ContactBand';
+import { titleCase } from '../lib/titleCase';
 import { NEWS_UPDATED, KEY_FIGURES, STORIES, WATCH, NEWS_NOTE } from '../data/news';
 import './Insights.css';
 
@@ -40,8 +41,8 @@ function SourceLinks({ sources }) {
 function StoryMeta({ story }) {
   return (
     <p className="ins-meta">
-      <span className="ins-meta-cat">{story.category}</span>
-      <span>{story.tag}</span>
+      <span className="ins-meta-cat">{titleCase(story.category)}</span>
+      <span>{titleCase(story.tag)}</span>
       <span>{story.date}</span>
     </p>
   );
@@ -52,7 +53,7 @@ function StoryCard({ story, compact, headingLevel }) {
   return (
     <article className={`ins-card ${compact ? 'ins-card-compact' : ''}`}>
       <StoryMeta story={story} />
-      <Heading className="ins-card-title">{story.title}</Heading>
+      <Heading className="ins-card-title">{titleCase(story.title)}</Heading>
       <p className="ins-card-summary">{story.summary}</p>
       {!compact && story.why && (
         <p className="ins-why">
@@ -74,7 +75,7 @@ function NewsTeaser({ limit }) {
   return (
     <section className="section ins">
       <div className="container">
-        <h2>PAGA and wage-and-hour news</h2>
+        <h2>PAGA and Wage and Hour News</h2>
         <p className="ins-updated">Updated {formatUpdated(NEWS_UPDATED)}</p>
         <div className="ins-teaser-grid">
           {stories.map((s) => (
@@ -82,7 +83,7 @@ function NewsTeaser({ limit }) {
           ))}
         </div>
         <a href="#/insights" className="text-link">
-          See all insights <ArrowRight className="icon" aria-hidden="true" />
+          See All Insights <ArrowRight className="icon" aria-hidden="true" />
         </a>
       </div>
     </section>
@@ -118,10 +119,10 @@ function InsightsNews({ limit }) {
 
         {lead && (
           <div className="ins-block">
-            <h2>Lead story</h2>
+            <h2>Lead Story</h2>
             <article className="ins-lead">
               <StoryMeta story={lead} />
-              <h3 className="ins-lead-title">{lead.title}</h3>
+              <h3 className="ins-lead-title">{titleCase(lead.title)}</h3>
               <p className="ins-card-summary">{lead.summary}</p>
               {lead.why && (
                 <p className="ins-why">
@@ -139,7 +140,7 @@ function InsightsNews({ limit }) {
         )}
 
         <div className="ins-block">
-          <h2>{lead ? 'More stories' : 'Stories'}</h2>
+          <h2>{lead ? 'More Stories' : 'Stories'}</h2>
           <div className="ins-filters" role="group" aria-label="Filter stories by category">
             {CATEGORIES.map((c) => (
               <button
@@ -149,7 +150,7 @@ function InsightsNews({ limit }) {
                 onClick={() => setCategory(c)}
                 key={c}
               >
-                {c} ({countFor(c)})
+                {titleCase(c)} ({countFor(c)})
               </button>
             ))}
           </div>
@@ -166,7 +167,7 @@ function InsightsNews({ limit }) {
         </div>
 
         <div className="ins-block">
-          <h2>What to watch next</h2>
+          <h2>Upcoming Dates</h2>
           <ol className="ins-watch">
             {WATCH.map((w) => (
               <li className="ins-watch-item" key={`${w.date}-${w.text}`}>
@@ -179,8 +180,8 @@ function InsightsNews({ limit }) {
       </div>
     </section>
     <ContactBand
-      title="Working on a matter these developments affect?"
-      text="We can show what they change in the numbers."
+      title="Contact Us About a Matter"
+      text="We can estimate how a new ruling or rate change affects exposure."
     />
     </>
   );

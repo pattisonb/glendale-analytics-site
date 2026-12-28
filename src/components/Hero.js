@@ -7,7 +7,7 @@ const RECORDS = [
 ];
 
 const WORK = [
-  { icon: TableProperties, text: 'A validated, documented dataset' },
+  { icon: TableProperties, text: 'Validated, documented datasets' },
   { icon: Handshake, text: 'Exposure models for mediation' },
   { icon: FileText, text: 'Expert reports and declarations' },
   { icon: Gavel, text: 'Deposition and trial testimony' },
@@ -45,25 +45,23 @@ function Hero({ variant = 'home', title, subtitle }) {
     <section className="hero">
       <div className="container hero-split">
         <div>
-          <h1>
-            Complex data.<br />
-            Clear answers.
-          </h1>
+          <h1>Expert Data Analysis for Employment Litigation</h1>
           <p className="hero-sub">
-            Glendale Analytics converts large, irregular payroll and timekeeping
-            data into clear, defensible damages models and expert testimony for
-            wage and hour, PAGA, and class action matters nationwide.
+            Glendale Analytics works with plaintiff and defense counsel on wage
+            and hour, PAGA, and class action matters. We analyze payroll and
+            timekeeping records, calculate damages and penalties, and provide
+            expert reports and testimony.
           </p>
           <div className="actions">
             <a href="#/contact" className="btn btn-primary">
-              Discuss a matter <ArrowRight className="icon" aria-hidden="true" />
+              Contact Us <ArrowRight className="icon" aria-hidden="true" />
             </a>
-            <a href="#/quick-estimate" className="btn btn-secondary">Get a quick estimate</a>
+            <a href="#/quick-estimate" className="btn btn-secondary">Quick Estimate</a>
           </div>
         </div>
         <div className="sheet">
-          <SheetList title="Records you send" items={RECORDS} />
-          <SheetList title="Work you receive" items={WORK} />
+          <SheetList title="Records We Work With" items={RECORDS} />
+          <SheetList title="What We Provide" items={WORK} />
         </div>
       </div>
     </section>
