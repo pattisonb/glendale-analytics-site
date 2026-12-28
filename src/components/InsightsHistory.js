@@ -1,3 +1,5 @@
+import { ExternalLink } from 'lucide-react';
+import ContactBand from './ContactBand';
 import {
   SOURCES,
   HEADLINE_FIGURES,
@@ -40,11 +42,11 @@ function SourceRefs({ ids, prefix = 'Source' }) {
   return (
     <p className="ins-links">
       <span className="ins-links-label">{list.length > 1 ? `${prefix}s` : prefix}:</span>{' '}
-      {list.map((src, i) => (
+      {list.map((src) => (
         <span key={src.id}>
-          {i > 0 && <span aria-hidden="true"> · </span>}
           <a href={src.url} target="_blank" rel="noreferrer">
             {src.label}
+            <ExternalLink className="icon icon-sm" aria-hidden="true" />
             <span className="ins-sr"> (opens in a new tab)</span>
           </a>
         </span>
@@ -97,40 +99,43 @@ function FilingsChart() {
         )}
       </div>
 
-      <table className="ins-sr">
-        <caption>PAGA notices filed with the LWDA, by calendar year</caption>
-        <thead>
-          <tr>
-            <th scope="col">Year</th>
-            <th scope="col">Notices</th>
-            <th scope="col">Period</th>
-            <th scope="col">Note</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) =>
-            r.gap ? (
-              <tr key={r.key}>
-                <th scope="row">{r.label}</th>
-                <td colSpan={3}>No published count</td>
-              </tr>
-            ) : (
-              <tr key={r.key}>
-                <th scope="row">{r.year}</th>
-                <td>{valueLabel(r)}</td>
-                <td>{r.period === 'reform' ? '2024 reform onward' : 'Before the 2024 reform'}</td>
-                <td>{r.note || ''}</td>
-              </tr>
-            )
-          )}
-        </tbody>
-      </table>
+      <div className="ins-sr">
+        <table>
+          <caption>PAGA notices filed with the LWDA, by calendar year</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Notices</th>
+              <th scope="col">Period</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) =>
+              r.gap ? (
+                <tr key={r.key}>
+                  <th scope="row">{r.label}</th>
+                  <td colSpan={3}>No published count</td>
+                </tr>
+              ) : (
+                <tr key={r.key}>
+                  <th scope="row">{r.year}</th>
+                  <td>{valueLabel(r)}</td>
+                  <td>{r.period === 'reform' ? '2024 reform onward' : 'Before the 2024 reform'}</td>
+                  <td>{r.note || ''}</td>
+                </tr>
+              )
+            )}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
 
 function InsightsHistory() {
   return (
+    <>
     <section className="section ins">
       <div className="container">
         <p className="ins-lede">
@@ -151,7 +156,7 @@ function InsightsHistory() {
         </dl>
 
         <div className="ins-block">
-          <h2 className="section-title">Notices filed by year</h2>
+          <h2>Notices filed by year</h2>
           <p className="ins-lede">
             PAGA notices filed with the LWDA by calendar year. The larger
             year-to-year changes coincide with court rulings on how PAGA claims
@@ -174,7 +179,7 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2 className="section-title">Milestones</h2>
+          <h2>Milestones</h2>
           <p className="ins-lede">
             Legislation, regulation and court decisions from 2004 to November 2026.
           </p>
@@ -190,7 +195,7 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2 className="section-title">Settlement figures</h2>
+          <h2>Settlement figures</h2>
           <p className="ins-lede">
             Published figures on settlement size, payments to employees, awards
             and time to resolution, each with its source.
@@ -235,7 +240,7 @@ function InsightsHistory() {
         </div>
 
         <div className="ins-block">
-          <h2 className="section-title">After the 2024 reform</h2>
+          <h2>After the 2024 reform</h2>
           <p className="ins-lede">
             The reform changed how penalties are calculated. Published notice
             counts have not fallen since, and the mix of industries named in
@@ -285,8 +290,8 @@ function InsightsHistory() {
           </div>
         </div>
 
-        <div className="ins-block ins-takeaways">
-          <h2 className="section-title">What this means for exposure</h2>
+        <div className="ins-block">
+          <h2>What this means for exposure</h2>
           <div className="ins-takeaway-grid">
             {TAKEAWAYS.map((t) => (
               <div className="ins-takeaway" key={t.title}>
@@ -295,17 +300,11 @@ function InsightsHistory() {
               </div>
             ))}
           </div>
-          <div className="ins-cta-actions">
-            <a href="#/estimator" className="btn btn-primary">
-              Size a matter with the exposure estimator
-            </a>
-            <a href="#/contact" className="btn btn-outline-dark">Contact us</a>
-          </div>
         </div>
 
         <div className="ins-block ins-sources">
-          <h2 className="ins-eyebrow">Sources</h2>
-          <ul className="chevron-list">
+          <h2>Sources</h2>
+          <ul className="ins-source-list">
             {SOURCES.map((s) => (
               <li key={s.id}>
                 <a href={s.url} target="_blank" rel="noreferrer">
@@ -323,6 +322,11 @@ function InsightsHistory() {
         </div>
       </div>
     </section>
+    <ContactBand
+      title="Need the exposure in your matter measured?"
+      text="Send us the records and we’ll tell you what they support."
+    />
+    </>
   );
 }
 

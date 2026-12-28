@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowRight, CircleAlert, CircleCheck, ExternalLink, Mail } from 'lucide-react';
 import { sendForm, formsConfigured, mailtoHref, CONTACT_EMAIL } from '../lib/forms';
 
 function Contact() {
@@ -23,41 +24,40 @@ function Contact() {
 
   return (
     <section className="section">
-      <div className="container contact-grid">
+      <div className="container columns">
         <div>
-          <h2 className="section-title">Contact us</h2>
+          <h2>Tell us about your matter</h2>
           <p>
-            Tell us a little about your matter — the claims at issue, the size
-            of the workforce, and the shape of the data — and we&apos;ll follow up
-            to discuss how we can help.
+            Share the claims at issue, the size of the workforce, and the shape
+            of the data, and we&apos;ll follow up to discuss how we can help.
           </p>
-          <div className="contact-details">
-            <p>
-              <strong>Email</strong><br />
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </p>
-            <p>
-              <strong>LinkedIn</strong><br />
+          <ul className="contact-links">
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`}>
+                <Mail className="icon" aria-hidden="true" /> {CONTACT_EMAIL}
+              </a>
+            </li>
+            <li>
               <a
                 href="https://www.linkedin.com/company/glendale-analytics"
                 target="_blank"
                 rel="noreferrer"
               >
-                Glendale Analytics
+                <ExternalLink className="icon" aria-hidden="true" /> Glendale Analytics on LinkedIn
               </a>
-            </p>
-          </div>
+            </li>
+          </ul>
         </div>
         {status === 'sent' ? (
-          <div className="contact-form" role="status">
-            <h3>Message sent</h3>
+          <div className="form" role="status">
+            <h3><CircleCheck className="icon" aria-hidden="true" /> Message sent</h3>
             <p className="form-sent">
               Thank you, {form.name}. We&apos;ll reply to {form.email}, often the
               same day.
             </p>
           </div>
         ) : (
-          <form className="contact-form" onSubmit={submit}>
+          <form className="form" onSubmit={submit}>
             <label>
               Name
               <input
@@ -91,12 +91,14 @@ function Contact() {
               />
             </label>
             <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Send Message'}
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+              <ArrowRight className="icon" aria-hidden="true" />
             </button>
             {status === 'failed' && (
               <p className="form-error" role="alert">
-                We couldn&apos;t send your message. Please try again, or email{' '}
-                <a href={mailtoHref(subject(), fields())}>{CONTACT_EMAIL}</a>.
+                <CircleAlert className="icon" aria-hidden="true" />
+                <span>We couldn&apos;t send your message. Please try again, or email{' '}
+                <a href={mailtoHref(subject(), fields())}>{CONTACT_EMAIL}</a>.</span>
               </p>
             )}
             {!formsConfigured() && (

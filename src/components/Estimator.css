@@ -4,41 +4,41 @@
    ========================================================================== */
 
 .est {
-  --est-rule: rgba(2, 38, 64, 0.14);
-  --est-mute: #5b6b78;
-  --est-err: #b3261e;
+  --est-rule: var(--line);
+  --est-mute: var(--muted);
+  --est-err: var(--error);
 }
 
 .est-panel {
   background: var(--white);
   border: 1px solid var(--est-rule);
-  border-top: 5px solid var(--true-blue);
-  padding: 28px;
+  border-radius: var(--radius);
+  padding: var(--s6);
   min-width: 0;
 }
 
 .est-data {
-  background: var(--pale-50);
-  margin-bottom: 28px;
+  background: var(--tint);
+  margin-bottom: var(--s6);
 }
 
 .est-main {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 28px;
+  gap: var(--s6);
   align-items: start;
 }
 
 .est-h {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
 .est-sub,
 .est-claim {
-  font-size: 15.5px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   margin: 20px 0 8px;
   padding-top: 14px;
   border-top: 1px solid var(--est-rule);
@@ -46,7 +46,7 @@
 
 .est-note {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: var(--t-small);
   font-weight: 400;
   color: var(--est-mute);
   margin: 0 0 6px;
@@ -67,7 +67,7 @@
 }
 
 .est-f label {
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -81,8 +81,8 @@
   font-size: 16px;
   color: var(--ink);
   background: var(--white);
-  border: 1.5px solid rgba(2, 38, 64, 0.25);
-  border-radius: 0;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,9 +93,8 @@
 .est-f input:focus,
 .est-f select:focus,
 .est-maps select:focus {
-  outline: none;
-  border-color: var(--true-blue);
-  box-shadow: 0 0 0 3px rgba(33, 93, 141, 0.14);
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
 }
 
 .est-off {
@@ -107,12 +106,10 @@
   display: inline-block;
   margin-left: 8px;
   font-family: var(--font-head);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--t-small);
+  font-weight: 600;
   color: var(--white);
-  background: var(--true-blue);
+  background: var(--accent);
   padding: 1px 6px;
   vertical-align: 2px;
 }
@@ -130,7 +127,7 @@
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
-  accent-color: var(--true-blue);
+  accent-color: var(--accent);
 }
 
 /* Start from data ------------------------------------------------------------ */
@@ -155,11 +152,11 @@
   min-height: 44px;
   padding: 10px 16px;
   font-family: var(--font-head);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--true-blue);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--accent);
   background: var(--white);
-  border: 1.5px dashed var(--true-blue);
+  border: 1.5px dashed var(--accent);
   cursor: pointer;
 }
 
@@ -184,7 +181,7 @@
 
 .est-maps label {
   display: block;
-  font-size: 13px;
+  font-size: var(--t-small);
   color: var(--est-mute);
 }
 
@@ -193,7 +190,7 @@
   flex-wrap: wrap;
   gap: 6px 22px;
   margin-top: 18px;
-  font-size: 15.5px;
+  font-size: 16px;
 }
 
 .est-opts label {
@@ -221,7 +218,7 @@
 }
 
 .est-res div {
-  border-top: 2px solid var(--true-blue);
+  border-top: 2px solid var(--accent);
   padding-top: 6px;
 }
 
@@ -229,7 +226,7 @@
 .est-counts b {
   display: block;
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--midnight);
   font-variant-numeric: tabular-nums;
 }
@@ -241,14 +238,14 @@
 .est-res span,
 .est-counts span {
   display: block;
-  font-size: 13px;
+  font-size: var(--t-small);
   line-height: 1.35;
   color: var(--est-mute);
 }
 
 .est-msg {
   margin-top: 12px;
-  font-size: 14.5px;
+  font-size: var(--t-small);
   min-height: 1.4em;
 }
 
@@ -279,8 +276,7 @@
 /* Headline ------------------------------------------------------------------ */
 
 .est-headline {
-  background: var(--pale-50);
-  border-left: 5px solid var(--true-blue);
+  background: var(--tint);
   padding: 20px 22px 14px;
   margin-top: 12px;
 }
@@ -288,7 +284,7 @@
 .est-big {
   font-family: var(--font-head);
   font-size: clamp(34px, 5vw, 52px);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--midnight);
@@ -297,7 +293,7 @@
 
 .est-range {
   font-size: 15px;
-  color: #37485a;
+  color: var(--ink);
   margin-top: 6px;
 }
 
@@ -305,7 +301,7 @@
   position: relative;
   height: 52px;
   margin-top: 30px;
-  border-top: 2px solid var(--sky);
+  border-top: 2px solid var(--line);
 }
 
 .est-tick {
@@ -313,7 +309,7 @@
   top: 0;
   width: 1px;
   height: 8px;
-  background: var(--sky);
+  background: var(--line);
 }
 
 .est-tick-m {
@@ -324,7 +320,7 @@
   position: absolute;
   top: -4px;
   height: 6px;
-  background: var(--smokey);
+  background: var(--accent);
 }
 
 .est-ptr {
@@ -340,7 +336,7 @@
 .est-lab {
   position: absolute;
   top: 22px;
-  font-size: 13px;
+  font-size: var(--t-small);
   color: var(--est-mute);
   transform: translateX(-50%);
   white-space: nowrap;
@@ -399,40 +395,38 @@
 
 .est-table thead th {
   font-family: var(--font-head);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--true-blue);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .est-sec td {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--midnight);
   padding-top: 18px;
   border-bottom: 2px solid var(--midnight);
 }
 
 .est-tot td {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .est-grand td {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 18px;
   color: var(--midnight);
   border-bottom: 3px solid var(--midnight);
 }
 
 .est-table td.est-b {
-  color: var(--true-blue);
+  color: var(--accent);
   font-weight: 600;
 }
 
 .est-grand td.est-b {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .est-mem td {
@@ -440,11 +434,11 @@
 }
 
 .est-p {
-  font-size: 13px;
+  font-size: var(--t-small);
 }
 
 .est-fine {
-  font-size: 13.5px;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--est-mute);
   margin-top: 18px;
@@ -469,10 +463,6 @@
 }
 
 @media (max-width: 520px) {
-  .est .container {
-    padding: 0 16px;
-  }
-
   .est-panel {
     padding: 20px 16px;
   }
@@ -495,7 +485,7 @@
   }
 
   .est-table {
-    font-size: 14px;
+    font-size: var(--t-small);
   }
 
   .est-table th,
@@ -512,6 +502,6 @@
   }
 
   .est-lab {
-    font-size: 12px;
+    font-size: var(--t-small);
   }
 }

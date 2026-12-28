@@ -307,7 +307,7 @@ function Estimator({ onEstimate }) {
                 />
               </div>
               <div className="est-btns">
-                <button type="button" className="btn btn-outline-dark est-btn" onClick={onMeasure}>Measure</button>
+                <button type="button" className="btn btn-secondary est-btn" onClick={onMeasure}>Measure</button>
                 <button type="button" className="btn btn-primary est-btn" onClick={onApply} disabled={!data}>Use these values</button>
               </div>
               {items.length > 0 && (
@@ -423,7 +423,7 @@ function Estimator({ onEstimate }) {
 
             <div className="est-btns">
               <a className="btn btn-primary est-btn" href="#/contact">Request a full analysis</a>
-              <button type="button" className="btn btn-outline-dark est-btn" onClick={onCopy}>Copy summary</button>
+              <button type="button" className="btn btn-secondary est-btn" onClick={onCopy}>Copy summary</button>
             </div>
             <p className="form-note est-contact">
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

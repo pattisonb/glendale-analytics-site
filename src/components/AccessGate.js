@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { CircleAlert } from 'lucide-react';
+import IconList from './IconList';
 import { sendForm, mailtoHref, CONTACT_EMAIL } from '../lib/forms';
 
 /* Sign-up gate for the estimator. A visitor fills in the request form, the
@@ -88,26 +90,25 @@ function AccessGate({ children }) {
 
   return (
     <section className="section">
-      <div className="container gate-grid">
+      <div className="container columns">
         <div>
-          <h2 className="section-title">Request access to the estimator</h2>
+          <h2>Request access to the estimator</h2>
           <p>
             Free for attorneys and in-house counsel. Tell us who you are and the
             estimator opens right away.
           </p>
-          <ul className="chevron-list gate-list">
-            <li>Low, base and high exposure for class and PAGA claims</li>
-            <li>
-              Measure rates from your own time and payroll files (they never
-              leave your browser)
-            </li>
-            <li>A Glendale analyst can follow up with a full, defensible model</li>
-          </ul>
+          <IconList
+            items={[
+              'Low, base and high exposure for class and PAGA claims',
+              'Measure rates from your own time and payroll files (they never leave your browser)',
+              'A Glendale analyst can follow up with a full, defensible model',
+            ]}
+          />
           <p className="form-note">
             This is a screening estimate, not an expert opinion or legal advice.
           </p>
         </div>
-        <form className="contact-form" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>
           <label>
             Full name
             <input type="text" name="name" value={form.name} onChange={update} required autoComplete="name" />
@@ -145,12 +146,13 @@ function AccessGate({ children }) {
             </span>
           </label>
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Request Access'}
+            {status === 'sending' ? 'Sending…' : 'Request access'}
           </button>
           {status === 'failed' && (
             <p className="form-error" role="alert">
-              We couldn&apos;t send your request. Please try again, or email{' '}
-              <a href={mailtoHref(SUBJECT, fields())}>{CONTACT_EMAIL}</a>.
+              <CircleAlert className="icon" aria-hidden="true" />
+              <span>We couldn&apos;t send your request. Please try again, or email{' '}
+              <a href={mailtoHref(SUBJECT, fields())}>{CONTACT_EMAIL}</a>.</span>
             </p>
           )}
         </form>

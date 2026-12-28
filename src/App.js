@@ -3,13 +3,14 @@ import './App.css';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Services from './components/Services';
-import Engagements from './components/Engagements';
+import Engagements, { HomeClose } from './components/Engagements';
 import PracticeAreas from './components/PracticeAreas';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AccessGate from './components/AccessGate';
 import Estimator from './components/Estimator';
+import QuickEstimate from './components/QuickEstimate';
 import InsightsNews from './components/InsightsNews';
 import InsightsHistory from './components/InsightsHistory';
 import HomeTools from './components/HomeTools';
@@ -17,7 +18,7 @@ import { ESTIMATOR_LIVE } from './config';
 import InsightsTabs from './components/InsightsTabs';
 
 /* Tiny hash router — no dependencies.
-   Routes: #/ #/practice #/estimator #/insights #/insights/history #/about #/contact */
+   Routes: #/ #/practice #/quick-estimate #/estimator #/insights #/insights/history #/about #/contact */
 
 function getRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -36,8 +37,9 @@ function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // The estimator is off the public site until approval is built.
-  const shownRoute = route === 'estimator' && !ESTIMATOR_LIVE ? 'home' : route;
+  // The full estimator is off the public site until approval is built; its
+  // address shows the open quick estimate instead.
+  const shownRoute = route === 'estimator' && !ESTIMATOR_LIVE ? 'quick-estimate' : route;
 
   let page;
   switch (shownRoute) {
@@ -46,10 +48,22 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Practice Areas"
+            title="Practice areas"
             subtitle="Expert analysis across the employment litigation lifecycle"
           />
           <PracticeAreas />
+        </>
+      );
+      break;
+    case 'quick-estimate':
+      page = (
+        <>
+          <Hero
+            variant="page"
+            title="Quick exposure estimate"
+            subtitle="A rough range for a California wage-and-hour or PAGA matter, from the few facts that move it most"
+          />
+          <QuickEstimate />
         </>
       );
       break;
@@ -58,7 +72,7 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Exposure Estimator"
+            title="Exposure estimator"
             subtitle="Size the case before the data: a free screening estimate for California wage-and-hour and PAGA matters"
           />
           <AccessGate>
@@ -98,8 +112,8 @@ function App() {
         <>
           <Hero
             variant="page"
-            title="Who We Are"
-            subtitle="Data-powered insight. Expert analytics that drive resolution."
+            title="Who we are"
+            subtitle="A boutique firm of technical analysts supporting plaintiff, defense, and neutral engagements"
           />
           <About />
         </>
@@ -108,7 +122,7 @@ function App() {
     case 'contact':
       page = (
         <>
-          <Hero variant="page" title="Contact" subtitle="We respond quickly — often the same day" />
+          <Hero variant="page" title="Contact" subtitle="We respond quickly, often the same day" />
           <Contact />
         </>
       );
@@ -118,16 +132,24 @@ function App() {
         <>
           <Hero variant="home" />
           <Services />
-          <HomeTools />
           <Engagements />
+          <HomeTools />
+          <HomeClose />
         </>
       );
   }
 
   return (
     <div className="App">
+      <button
+        type="button"
+        className="skip-link"
+        onClick={() => document.getElementById('main').focus()}
+      >
+        Skip to content
+      </button>
       <Nav route={shownRoute.split('/')[0]} />
-      <main>{page}</main>
+      <main id="main" tabIndex="-1">{page}</main>
       <Footer />
     </div>
   );
