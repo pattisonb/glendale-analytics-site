@@ -30,7 +30,7 @@
    ========================================================================== */
 
 // Date of the last update, "YYYY-MM-DD". Shown on the page as "Updated ...".
-export const NEWS_UPDATED = '2026-12-21';
+export const NEWS_UPDATED = '2026-12-28';
 
 // The four figures in the strip at the top of the news page.
 export const KEY_FIGURES = [
@@ -41,6 +41,21 @@ export const KEY_FIGURES = [
 
 // Stories, newest first. Add new stories at the top.
 export const STORIES = [
+  {
+    id: "klarin-v-westoil",
+    category: "Wage & hour",
+    tag: "Court of Appeal",
+    date: "Dec 18, 2026",
+    title: "Klarin v. Westoil Marine Services (2d Dist., Div. 7): federal law does not preempt California meal and rest period rules for harbor mariners",
+    summary:
+      "The Court of Appeal affirmed a class judgment for federally certified mariners who work on fuel-transport barges and tugboats in the Los Angeles and Long Beach harbors. It concluded Congress has not preempted California wage and hour law for the class members, because no federal statute or regulation governs the length and timing of their meal and rest periods. The opinion is certified for publication; it was filed December 18, so the time for rehearing or review has not run.",
+    why: "Meal and rest period premium exposure for harbor-based maritime crews is not displaced by federal law on this record, so those claims stay in a damages model.",
+    counsel: "Per the opinion: Marron Lawyers and Grignon Law Firm for the employer; Davenport Law, Barrera & Associates, and Olivier & Schreiber for the class.",
+    sources: [
+      { label: "Court of Appeal opinion B345376", url: "https://www4.courts.ca.gov/opinions/documents/B345376.PDF" },
+      { label: "Case summary", url: "https://www.recordinglaw.com/news/klarin-westoil-maritime-meal-rest-break-preemption/" },
+    ],
+  },
   {
     id: "minimum-wage-2027",
     category: "Wage & hour",
